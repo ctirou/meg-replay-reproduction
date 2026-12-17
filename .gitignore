@@ -1,0 +1,15 @@
+# Python
+__pycache__/
+*.py[oc]
+*.egg-info/
+.venv/
+.ruff_cache/
+.pytest_cache/
+
+# outputs and SLURM logs (the scripts write their results next to the data, or to the folders set by the environment
+# variables, see README.md)
+logs/
+output/
+*.log
+
+.DS_Store
