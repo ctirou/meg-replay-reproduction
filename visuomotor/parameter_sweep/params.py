@@ -5,7 +5,7 @@ import numpy as np
 # values tested for each parameter, one parameter at a time
 grid = {
     'train_time': [150, 160, 170, 180, 190, 200, 210, 220, 230, 240, 250], # ms after stimulus onset, the classifiers are trained on that time point
-    'l1_lambda': [0.0005, 0.001, 0.002, 0.003, 0.004, 0.005, 0.010],
+    'l1_lambda': [0.0005, 0.001, 0.002, 0.003, 0.004, 0.005, 0.010], # lambda value of the C parameter in the logistic regression 
     'alpha': [None, 10, 'custom', 'period'], # alpha control of the TDLM GLM: none, 10 samples (10 Hz at 100 Hz), the period of the subject's IAF
                                              # in the pre-task rest for every period ('custom'), or of the IAF of each period itself ('period'), from iaf.csv of get_iaf.py
     'class_weight': ['balanced', None], # class_weight of the logistic regression

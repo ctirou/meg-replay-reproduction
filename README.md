@@ -35,7 +35,7 @@ Every Liu result (Figs. 2, 3 and 6b) uses the parameters of `PARAMS` in `liu/con
 
 ## Installation
 
-Tested with Python 3.13.7 on macOS (the Liu analysis also with Python 3.12.8). `pyproject.toml` pins the package versions of the cluster environment of the
+Tested with Python 3.13.7 on macOS. `pyproject.toml` pins the package versions of the cluster environment of the
 original Liu analysis (`requirements-cluster.txt` of its repository).
 
 ```bash
@@ -169,26 +169,6 @@ statement; it needs the original code:
 ORIG_LIU_REPO=/path/to/TDLM-repro_Liu-2019 ORIG_SLEARN_REPO=/path/to/slearn \
 ORIG_BUCH_SOURCE=/path/to/final_buch_reproduction .venv/bin/python -m pytest tests
 ```
-
-## Differences from the original code
-
-The computations are those of the original code; the changes are:
-
-- every function used by more than one dataset is in `replay_common`, and the star imports are replaced by explicit
-  ones; unused imports are removed;
-- paths come from environment variables instead of being written in the code;
-- Liu: sub-01 is left out, as in the original study and code (n = 21); the variants are removed: `PARAMS` holds the
-  parameters of `final_figure2`, the variant of every Liu figure, and the results go to the folder `results_folder` of
-  `liu/config.py`; the data folders are `preprocessed/`, `stats/` and `figures/` (the ICA review figures in
-  `figures/ica/`); the ICA uses the saved components by default (`TDLM_ICA_MODE=manual`) instead of opening the
-  interactive review; the figure 2 scripts are named `*_fig2.py`; the parameter sweep no longer tests the proportion
-  of null samples (`null_ratio`), every null sample being kept as in the analysis; the train-time figure uses the
-  state-permutation cluster test on the group-mean sequenceness only (the t-value option is removed);
-- visuomotor: the helpers that were copied in several scripts are in `visuomotor/utils.py`, one copy each;
-- Kurth-Nelson: the sweep map is saved as `final_sweep_map.pdf`;
-- Buch source level: only the automatic ICA (the option to apply components chosen by hand is removed), and the
-  stage that completed results computed before the post-training controls existed is removed; `source_day23_buch.py`,
-  which is not part of the paper, is not included.
 
 ## Reproducibility
 

@@ -88,11 +88,8 @@ time_edges = np.append(train_times - dtime / 2, train_times[-1] + dtime / 2)
 
 # state-permutation cluster test (replay_common.stats.state_perm_seq_cluster_stats) on (n_subjects, n_perms,
 # n_train_times, n_lags), row 0 of the perm axis being the real transition matrix. Statistic per cell: group-mean
-# sequenceness.
-# Cells thresholded on their state-permutation p corrected over lags (cluster_threshold='maxlag': the statistic against
-# the max over lags of every row, per training time, the 95th percentile rule), cluster mass = sum of the statistic,
-# rows reproducing the real structure or its reverse removed from the null, ties within a tolerance; corrected for
-# multiple comparisons over training times and lags, unlike the per-training-time 95th percentile
+# sequenceness across subjects.
+
 perm_test = {period: state_perm_seq_cluster_stats(results[period][3], threshold, cluster_threshold='maxlag', lag_axis=-1)
              for period in panel_periods}
 for period, res in perm_test.items():

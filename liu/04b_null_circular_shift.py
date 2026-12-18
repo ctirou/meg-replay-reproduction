@@ -46,7 +46,7 @@ alpha_freq = P['alpha_freq']
 reordered_alpha_freq = P['reordered_alpha_freq']
 max_true_trans = P['max_true_trans']
 
-random_state = 42 # Try others ? 
+random_state = 42 
 # rest recordings, in the order of their first analysis in rest_periods
 recordings = list(dict.fromkeys(recording for analyses in rest_periods.values() for recording in analyses.values()))
 

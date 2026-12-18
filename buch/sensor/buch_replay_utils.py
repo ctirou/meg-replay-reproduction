@@ -1,6 +1,6 @@
 """Shared pieces of the replay detection of Buch et al. 2021 (Cell Reports 35:109193), for the buch_ scripts.
 
-This is not TDLM. A support vector machine decodes the four keys from practice keypresses. At rest, every window of
+A support vector machine decodes the four keys from practice keypresses. At rest, every window of
 5 x tscl samples is compressed to 5 time points and decoded, which gives a (5 positions, 4 keys) probability matrix per
 window. The probability of a 5-item sequence is the product of its key probabilities over the 5 positions, and the
 trained sequence (41324) is detected in a window when its probability is

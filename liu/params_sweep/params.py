@@ -1,7 +1,7 @@
 # values tested for each parameter, one parameter at a time
 grid = {
     'train_time': [150, 160, 170, 180, 190, 200, 210, 220, 230, 240, 250], # ms after stimulus onset, the classifiers are trained on that time point
-    'l1_lambda': [0.0005, 0.001, 0.002, 0.003, 0.004, 0.005, 0.010],  #0.006, 0.007, 0.008, 0.009,
+    'l1_lambda': [0.0005, 0.001, 0.002, 0.003, 0.004, 0.005, 0.010], #lambda value in the C parameter of the logistic regression
     'alpha_corr': [True, False], # control for alpha in the TDLM GLM of the rest and the reordered localizer or not
     'class_weight': ['balanced', None], # class_weight of the one-vs-rest classifiers
     'scaler': ['standard', 'scalefunc'], # StandardScaler in each classifier, or division by the 95th percentile of |X|

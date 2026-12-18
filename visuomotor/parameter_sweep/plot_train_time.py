@@ -79,15 +79,10 @@ dtime = train_times[1] - train_times[0] if len(train_times) > 1 else 10
 lag_edges = np.append(lags[lag_slice] - dlag / 2, lags[-1] + dlag / 2) / 1000  # s, for the x-axis
 time_edges = np.append(train_times - dtime / 2, train_times[-1] + dtime / 2)
 
-# cluster-based permutation test across subjects (gat_stats of base.py in slearn) on the real fwd - bkw sequenceness, lag 0 excluded
-# pvals = {period: gat_stats(results[period][3][:, :, 0, lag_slice], jobs) for period in panel_periods}
-# state-permutation cluster test (replay_common/stats.py) on (n_subjects, n_perms, n_train_times, n_lags - 1), row 0 of the perm axis
-# being the real transition matrix, lag 0 excluded (state_perm_seq_cluster_stats). Statistic per cell: group-mean
+# state-permutation cluster test (replay_common.stats.state_perm_seq_cluster_stats) on (n_subjects, n_perms, n_train_times, n_lags - 1), 
+# row 0 of the perm axis being the real transition matrix, lag 0 excluded (state_perm_seq_cluster_stats). Statistic per cell: group-mean
 # sequenceness across subjects.
-# Cells thresholded on their state-permutation p corrected over lags (cluster_threshold='maxlag': the statistic against
-# the max over lags of every row, per training time, the 95th percentile rule), cluster mass = sum of the mean,
-# rows reproducing the real structure or its reverse removed from the null, ties within a tolerance; corrected for
-# multiple comparisons over training times and lags, unlike the per-training-time 95th percentile
+
 perm_input = {period: results[period][3][..., lag_slice].transpose(0, 2, 1, 3) for period in panel_periods}
 perm_test = {period: state_perm_seq_cluster_stats(perm_input[period], threshold, cluster_threshold='maxlag', lag_axis=-1)
              for period in panel_periods}
@@ -117,12 +112,6 @@ for ax, period in zip(axes, panel_periods):
     sig = perm_test[period]['p_cluster'] < threshold
     contour_mask(ax, sig, lag_edges, time_edges, colors=sig_color, linewidths=2, halo=False, zorder=10)
     print_clusters("state-perm (mean)", period, perm_test[period]['p_cluster'])
-    # sig_clu = pvals[period] < threshold
-    # contour_mask(ax, sig_clu, lag_edges, time_edges, inset=0.25, colors='#E7298A', linewidths=1.5, halo=False, zorder=12)
-    # for pval in np.unique(pvals[period][sig_clu]):
-    #     cells = np.where(pvals[period] == pval)
-    #     print(f"{period}-S{int(session)}: gat_stats cluster p = {pval:.4f}, train times {train_times[cells[0]].min()}-"
-    #           f"{train_times[cells[0]].max()} ms, lags {lags[lag_slice][cells[1]].min()}-{lags[lag_slice][cells[1]].max()} ms")
     with np.errstate(invalid='ignore'):
         sig_95 = np.abs(mat) > thresh_95[:, None]
     dot_mask(ax, sig_95, lag_edges, time_edges, s=10, c='black', edgecolors='white', linewidths=0.4, zorder=15)

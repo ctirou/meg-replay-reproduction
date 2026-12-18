@@ -8,7 +8,9 @@
 #SBATCH --cpus-per-task=20
 #SBATCH --mem=20G
 #SBATCH --array=0-20
-# logs/ must exist in the folder sbatch is run from (mkdir logs), otherwise the job fails without writing a log
+# one array task per participant: 0-20 = the 21 entries of participants in config.py
+# sub-01 took 1h03 and ~5 GB with 20 CPUs; time and memory leave margin for the other participants
+# (logs/ must exist before sbatch)
 
 # REPLAY_CODE: the final_reproduction_scripts folder; REPLAY_VENV: its Python environment (see README.md)
 SCRIPTS_DIR=${REPLAY_CODE:?set REPLAY_CODE}/liu
