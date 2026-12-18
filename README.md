@@ -61,7 +61,7 @@ The scripts find the data, and write their results, through environment variable
 | Variable | Used by | Meaning |
 |---|---|---|
 | `TDLM_DATA_ROOT` | `liu/` | folder holding `data/` (the BIDS dataset); the preprocessed data go to `preprocessed/` in it, the results to `stats/<results_folder>/` and `figures/<results_folder>/` (`results_folder` of `liu/config.py`), the ICA review figures to `figures/ica/` |
-| `TDLM_ICA_MODE` | `liu/01_preprocessing.py` | `manual` (default: the ICA solutions and the tables of components removed by hand, in `<TDLM_PREPROCESSED>/ica`), `auto` (components flagged automatically) or `review` (interactive review) |
+| `TDLM_ICA_MODE` | `liu/01_preprocessing.py` | `manual` (default: the ICA solutions and the tables of components removed by hand, in `<TDLM_PREPROCESSED>/ica`; see the Liu section to rebuild them), `auto` (components flagged automatically) or `review` (interactive review) |
 | `TDLM_PREPROCESSED`, `TDLM_EPOCHS`, `TDLM_SUBJS` | `liu/` | optional: preprocessed data folder (default `<TDLM_DATA_ROOT>/preprocessed`), epochs folder (default the preprocessed data folder), comma-separated participants to run with 01 to 03 |
 | `VISUOMOTOR_ROOT` | `visuomotor/` | folder holding `bids_data/` (results in `bids_data/derivatives`) and `all_logs/` |
 | `KN_RAW`, `KN_OUT` | `kurth_nelson/` | the raw recordings (OSF project pa958, archives extracted: `YYYYMMDD/*.ds`) and the output folder (default `kurth_nelson/output`) |
@@ -95,9 +95,23 @@ python liu/plots/decoding_plot_fig2.py; python liu/plots/reordered_plot_fig2.py;
 ```
 
 The sweeps (Figs. 3 and 6b) use the same parameters: `params_sweep/sweep.py` then `params_sweep/plot_sweep_final.py`,
-and `params_sweep/sweep_train_time.py` then `plots/plot_train_time_liu.py`. The default ICA mode, `manual`, applies the
-ICA solutions and the components removed by hand saved in `<TDLM_PREPROCESSED>/ica`; without them, use
-`TDLM_ICA_MODE=review` (fitted, then reviewed interactively) or `auto`.
+and `params_sweep/sweep_train_time.py` then `plots/plot_train_time_liu.py`.
+
+For the paper's figures, the ICA components were selected by hand. Their tables are in `liu/ica`, one per recording
+(`<recording>_ica_components.tsv`): the components with status `bad` are removed. The fitted ICA solutions are not
+included, but the fit is deterministic (FastICA with a fixed `random_state`), so they can be rebuilt from the same raw
+data with the package versions of `pyproject.toml`:
+
+1. `TDLM_ICA_MODE=auto python liu/01_preprocessing.py` fits the ICA of every recording and saves it, with an
+   automatically flagged table, to `<TDLM_PREPROCESSED>/ica`;
+2. check that the score columns (`kurtosis`, `mains_ratio`, `eog_corr`, `ecg_ctps`) of these tables match those of
+   the tables in `liu/ica`: if they do not, the components differ and the tables of `liu/ica` do not apply;
+3. copy the tables of `liu/ica` into `<TDLM_PREPROCESSED>/ica`, replacing the automatic ones;
+4. `python liu/01_preprocessing.py` (`TDLM_ICA_MODE=manual`, the default) removes the components of these tables.
+   The other scripts then run as above.
+
+Without these tables, use `TDLM_ICA_MODE=review` to select the components by hand, or `auto` to remove the
+automatically flagged ones.
 
 ### Visuomotor dataset
 

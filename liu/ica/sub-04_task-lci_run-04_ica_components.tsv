@@ -1,0 +1,31 @@
+component	kurtosis	mains_ratio	eog_corr	eog_outlier	ecg_ctps	ecg_outlier	flag	status	status_description	fit_not_converged
+0	3.73	0.004	0.004	False	0.007	False		good		0
+1	4.102	0.004	0.018	False	0.005	False		good		0
+2	3.411	0.02	0.005	False	0.004	False		good		0
+3	5.47	0.003	0.014	False	0.007	False		good		0
+4	3.889	0.004	0.01	False	0.004	False		good		0
+5	6.34	0.004	0.015	False	0.008	False		good		0
+6	5.79	0.004	0.0	False	0.004	False		good		0
+7	4.463	0.004	0.02	False	0.008	False		good		0
+8	5.349	0.003	0.015	False	0.005	False		good		0
+9	4.689	0.003	0.018	False	0.006	False		good		0
+10	5.789	0.01	0.004	False	0.011	False		good		0
+11	3.721	0.01	0.003	False	0.009	False		good		0
+12	4.856	0.004	0.004	False	0.011	False		good		0
+13	3.745	0.004	0.016	False	0.007	False		good		0
+14	12.507	0.009	0.449	True	0.007	False	eog	bad	eog: |r| with the EOG 0.45 > 0.3 (z > 3)	0
+15	39.51	0.007	0.303	True	0.011	False	blink	bad	blink: kurtosis 39.5 > 20	0
+16	3.376	0.008	0.008	False	0.007	False		good		0
+17	28.24	0.016	0.147	True	0.012	False	blink	bad	blink: kurtosis 28.2 > 20	0
+18	3.285	0.01	0.007	False	0.009	False		good		0
+19	4.002	0.007	0.004	False	0.006	False		good		0
+20	3.244	0.027	0.009	False	0.01	False		good		0
+21	4.76	0.012	0.017	False	0.007	False		good		0
+22	3.54	0.011	0.013	False	0.008	False		good		0
+23	3.215	0.011	0.014	False	0.004	False		good		0
+24	3.161	0.027	0.008	False	0.006	False		good		0
+25	3.838	0.011	0.022	False	0.006	False		good		0
+26	3.411	0.01	0.023	False	0.009	False		good		0
+27	3.904	0.015	0.011	False	0.007	False		good		0
+28	3.171	0.017	0.002	False	0.006	False		good		0
+29	3.14	0.022	0.002	False	0.006	False		good		0
