@@ -9,7 +9,7 @@
 #SBATCH --mem=20G
 #SBATCH --array=0-20
 # one array task per participant: 0-20 = the 21 entries of participants in config.py
-# sub-01 took 1h03 and ~5 GB with 20 CPUs; time and memory leave margin for the other participants
+# 1st participant took 1h03 and ~5 GB with 20 CPUs; time and memory leave margin for the other participants
 # (logs/ must exist before sbatch)
 
 # REPLAY_CODE: the final_reproduction_scripts folder; REPLAY_VENV: its Python environment (see README.md)
