@@ -54,8 +54,7 @@ def reordered_sequence(participant):
     return [1, 3, 7, 4, 8, 5, 2, 6]
 
 
-participants = [#"sub-01", #subject 1 wasn't in the original study
-                "sub-04",
+participants = ["sub-04",
                 "sub-06",
                 "sub-07",
                 "sub-08",
