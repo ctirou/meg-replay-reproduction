@@ -40,7 +40,7 @@ original Liu analysis (`requirements-cluster.txt` of its repository).
 
 ```bash
 python3.13 -m venv .venv
-.venv/bin/pip install -e ".[test]"
+.venv/bin/pip install -e .
 ```
 
 `replay_common` is installed as a package; the scripts of each dataset import their own modules from their folder, and
@@ -154,21 +154,6 @@ With the anatomy already computed, the analysis takes 10-11 h with 8 participant
 selected automatically. The coregistration fits the MEG coils on the BrainSight coil positions of the original MRIs; for
 sub-06, whose BrainSight points do not match its MRI, the coils are placed from landmarks clicked on the scalp, which
 are in `buch/source/landmarks`. `coreg_check_buch.py` draws one check figure per participant.
-
-## Tests
-
-```bash
-.venv/bin/python -m pytest tests
-```
-
-`test_replay_common.py` and `test_visuomotor.py` check, on synthetic data, that the shared functions give the same
-results as every original copy they replace. `test_ports.py` compares each script with the original one, statement by
-statement; it needs the original code:
-
-```bash
-ORIG_LIU_REPO=/path/to/TDLM-repro_Liu-2019 ORIG_SLEARN_REPO=/path/to/slearn \
-ORIG_BUCH_SOURCE=/path/to/final_buch_reproduction .venv/bin/python -m pytest tests
-```
 
 ## Reproducibility
 
